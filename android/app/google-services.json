@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "15545607383",
+    "project_id": "flutter-notifikasi-prakt-1564b",
+    "storage_bucket": "flutter-notifikasi-prakt-1564b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:15545607383:android:0b0579dab7fb1c48607c92",
+        "android_client_info": {
+          "package_name": "com.praktikum.flutter_notifikasi"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC3iEJUP8NT22QdQAoH0-e47-sI3MrSiO4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
