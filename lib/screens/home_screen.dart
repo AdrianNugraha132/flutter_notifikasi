@@ -24,7 +24,6 @@ class _HomeScreenState extends State<HomeScreen> {
     // 1. Inisialisasi layanan notifikasi
     await NotificationService.initialize();
     // 2. Ambil FCM token perangkat ini
-
     final token = await NotificationService.getToken();
     if (token != null) {
       setState(() {

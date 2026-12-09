@@ -9,7 +9,7 @@ import 'screens/home_screen.dart';
 @pragma("vm:entry-point")
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
-  print('Notifikasi diterima di background: ${message.messageId}');
+  debugPrint('Notifikasi diterima di background: ${message.messageId}');
 }
 
 Future<void> main() async {

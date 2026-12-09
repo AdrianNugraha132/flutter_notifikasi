@@ -6,6 +6,7 @@ class NotificationService {
   static final FlutterLocalNotificationsPlugin _localNotifications =
       FlutterLocalNotificationsPlugin();
   static final FirebaseMessaging _messaging = FirebaseMessaging.instance;
+
   // ── Inisialisasi semua layanan notifikasi ──────────────────────────
   static Future<void> initialize() async {
     // 1. Minta izin notifikasi dari pengguna
@@ -25,6 +26,7 @@ class NotificationService {
       badge: true,
       sound: true,
     );
+
     debugPrint('Status izin: ${settings.authorizationStatus}');
   }
 
@@ -50,7 +52,7 @@ class NotificationService {
     const InitializationSettings initSettings = InitializationSettings(
       android: androidSettings,
     );
-    await _localNotifications.initialize(initSettings);
+    await _localNotifications.initialize(settings: initSettings);
   }
 
   // ── Dengarkan notifikasi FCM di foreground ─────────────────────────
@@ -81,16 +83,17 @@ class NotificationService {
           showWhen: true,
         );
     await _localNotifications.show(
-      id,
-      title,
-      body,
-      const NotificationDetails(android: androidDetails),
+      id: id,
+      title: title,
+      body: body,
+      notificationDetails: const NotificationDetails(android: androidDetails),
     );
   }
 
   // ── Ambil FCM Token perangkat ini ──────────────────────────────────
   static Future<String?> getToken() async {
-    final token = await _messaging.getToken();
+    await _messaging.register();
+    final token = await _messaging.onRegistered.first;
     debugPrint('FCM Token: $token');
     return token;
   }
