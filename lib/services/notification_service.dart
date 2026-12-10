@@ -92,8 +92,7 @@ class NotificationService {
 
   // ── Ambil FCM Token perangkat ini ──────────────────────────────────
   static Future<String?> getToken() async {
-    await _messaging.register();
-    final token = await _messaging.onRegistered.first;
+    final token = await _messaging.getToken();
     debugPrint('FCM Token: $token');
     return token;
   }

@@ -21,40 +21,36 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _setupNotifications() async {
-    // 1. Inisialisasi layanan notifikasi
     await NotificationService.initialize();
-    // 2. Ambil FCM token perangkat ini
     final token = await NotificationService.getToken();
+
+    if (!mounted) return;
+
     if (token != null) {
       setState(() {
         _fcmToken = token;
-        _statusMessage = 'Token berhasil didapatkan';
+        _statusMessage = 'Mendaftarkan token ke server...';
       });
-      // 3. Cek apakah token sudah pernah diregistrasi
-      final prefs = await SharedPreferences.getInstance();
-      final savedToken = prefs.getString('fcm_token');
-      if (savedToken != token) {
-        // Token baru atau berubah — kirim ke server
-        final success = await ApiService.registerToken(
-          userId: _userId,
-          fcmToken: token,
-        );
-        if (success) {
-          await prefs.setString('fcm_token', token);
-          setState(() {
-            _isRegistered = true;
-            _statusMessage = 'Notifikasi siap diterima!';
-          });
-        } else {
-          setState(
-            () => _statusMessage = 'Gagal mendaftarkan token. Cek server PHP.',
-          );
-        }
-      } else {
+
+      // Selalu kirim ke server saat startup agar sinkron dengan database
+      final success = await ApiService.registerToken(
+        userId: _userId,
+        fcmToken: token,
+      );
+
+      if (!mounted) return;
+
+      if (success) {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString('fcm_token', token);
         setState(() {
           _isRegistered = true;
           _statusMessage = 'Notifikasi siap diterima!';
         });
+      } else {
+        setState(
+          () => _statusMessage = 'Gagal mendaftarkan token. Cek server PHP.',
+        );
       }
     } else {
       setState(() => _statusMessage = 'Gagal mendapatkan FCM token.');
